@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repairech - Temukan Toko Perbaikan Elektronik Terbaik</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand': {
+                            'primary': '#4F46E5', 'secondary': '#EC4899',
+                            'dark': '#111827', 'light': '#F9FAFB', 'muted': '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #modal-content { transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
+        .nav-link.active { color: #4F46E5; font-weight: 700; }
+        .tab-btn-detail.active { color: #4F46E5; border-bottom-color: #4F46E5; font-weight: 700; }
+    </style>
+</head>
+<body class="bg-brand-light font-sans">
+
+    <div id="app">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="nav-link text-2xl font-extrabold text-brand-dark flex items-center gap-2" data-page="home">
+                    <i data-lucide="wrench" class="text-brand-primary"></i> Repairech
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#" class="nav-link font-semibold text-gray-500 hover:text-brand-primary transition-colors active" data-page="home">Beranda</a>
+                    <a href="#" class="nav-link font-semibold text-gray-500 hover:text-brand-primary transition-colors" data-page="partner-signup">Jadi Mitra</a>
+                    <a href="#" class="nav-link font-semibold text-gray-500 hover:text-brand-primary transition-colors" data-page="about">Tentang</a>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#" class="font-bold text-brand-primary">Masuk</a>
+                    <a href="#" class="bg-brand-primary hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-lg transition-colors">Daftar</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden"><i data-lucide="menu"></i></button>
+            </nav>
+        </header>
+        
+        <main>
+            <!-- Halaman Beranda -->
+            <div id="page-home" class="page active">
+                <section class="py-20 md:pt-28 md:pb-16">
+                    <div class="container mx-auto px-6 text-center">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-brand-dark leading-tight">Temukan Toko Perbaikan <span class="bg-gradient-to-r from-brand-primary to-brand-secondary text-transparent bg-clip-text">Terpercaya</span>, <br> Langsung di Dekat Anda.</h1>
+                        <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-500">Marketplace #1 untuk semua kebutuhan perbaikan elektronik di Makassar. Cepat, transparan, dan bergaransi.</p>
+                    </div>
+                </section>
+
+                <section class="pb-16">
+                    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex items-center gap-4"><i data-lucide="award" class="w-10 h-10 text-brand-primary"></i><div><h3 class="font-bold">Teknisi Terverifikasi</h3><p class="text-brand-muted text-sm">Setiap mitra kami telah melalui proses seleksi ketat.</p></div></div>
+                        <div class="flex items-center gap-4"><i data-lucide="shield-check" class="w-10 h-10 text-brand-primary"></i><div><h3 class="font-bold">Garansi Servis</h3><p class="text-brand-muted text-sm">Dapatkan garansi untuk setiap perbaikan yang Anda lakukan.</p></div></div>
+                        <div class="flex items-center gap-4"><i data-lucide="badge-dollar-sign" class="w-10 h-10 text-brand-primary"></i><div><h3 class="font-bold">Harga Transparan</h3><p class="text-brand-muted text-sm">Lihat estimasi biaya sebelum Anda memesan jasa.</p></div></div>
+                    </div>
+                </section>
+                
+                <section class="pb-20 bg-white">
+                    <div class="container mx-auto px-6 py-20">
+                        <h2 class="text-3xl font-bold text-center mb-12">Toko Perbaikan Terpopuler</h2>
+                        <div id="shops-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+                        <div id="pagination-container" class="mt-12 flex justify-center items-center gap-4"></div>
+                    </div>
+                </section>
+                
+                 <section class="pb-20">
+                    <div class="container mx-auto px-6">
+                        <h2 class="text-3xl font-bold text-center mb-12">Flash Sale Servis</h2>
+                        <div class="bg-white rounded-2xl p-8 shadow-xl flex flex-col md:flex-row items-center gap-8">
+                            <img src="https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040289/Gemini_Generated_Image_mit49jmit49jmit4_2_zudtth.png" class="w-full md:w-1/3 h-48 object-cover rounded-lg">
+                            <div class="flex-grow">
+                                <p class="font-bold text-brand-secondary">Diskon 50%</p>
+                                <h3 class="text-2xl font-bold my-2">Jasa Cuci AC Profesional</h3>
+                                <p class="text-brand-muted">Hanya hari ini! Buat AC Anda kembali dingin seperti baru.</p>
+                                <div class="mt-4">
+                                    <span class="font-bold text-2xl text-brand-primary mr-2">Rp 37.500</span>
+                                    <span class="text-gray-400 line-through">Rp 75.000</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-semibold mb-2">Penawaran Berakhir Dalam:</p>
+                                <div id="countdown" class="text-2xl font-bold text-brand-dark">12:34:56</div>
+                                <button class="mt-4 w-full bg-brand-primary text-white font-bold py-3 px-6 rounded-lg">Klaim Penawaran</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="reviews" class="pb-20 bg-white">
+                    <div class="container mx-auto px-6 py-20">
+                        <h2 class="text-3xl font-bold text-center mb-12">Apa Kata Pelanggan Kami</h2>
+                        <div id="reviews-container" class="relative max-w-2xl mx-auto"></div>
+                    </div>
+                </section>
+
+                <section class="pb-20">
+                    <div class="container mx-auto px-6">
+                         <div class="bg-gray-800 rounded-2xl p-4 sm:p-8 text-center">
+                            <a href="#" id="ad-link" target="_blank">
+                                <img id="ad-banner" src="" alt="[Iklan Sponsor]" class="w-full rounded-lg transition-opacity duration-500">
+                            </a>
+                         </div>
+                    </div>
+                </section>
+                
+                <section class="pb-20">
+                    <div class="container mx-auto px-6">
+                        <div class="bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl p-12 text-center text-white">
+                            <h2 class="text-3xl font-extrabold">Punya Toko Perbaikan?</h2>
+                            <p class="mt-4 max-w-xl mx-auto">Perluas jangkauan usaha Anda. Gabung menjadi mitra Repairech sekarang!</p>
+                            <a href="#" class="nav-link mt-8 inline-block bg-white text-brand-primary font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105" data-page="partner-signup">Daftar Jadi Mitra</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div id="page-shop-detail" class="page"></div>
+            <div id="page-partner-signup" class="page"></div>
+            <div id="page-about" class="page"></div>
+        </main>
+
+        <footer class="bg-brand-dark text-white">
+            <div class="container mx-auto px-6 py-12"><p class="text-center text-gray-500">&copy; 2025 Repairech. Hak Cipta Dilindungi.</p></div>
+        </footer>
+
+        <div id="modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+            <div id="modal-content" class="bg-white w-full max-w-md rounded-2xl shadow-xl p-8 transform transition-all scale-95 opacity-0"></div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const shops = [
+            { id: 1, name: "Makassar Laptop Pro", specialty: "Spesialis Laptop & PC", rating: 4.9, location: "~2.5 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040288/Gemini_Generated_Image_mit49jmit49jmit4_ztbin9.png", services: [{name: "Ganti Layar LCD", price: 800000}, {name: "Install Ulang OS", price: 150000}], userReviews: [{name: "Andi", rating: 5, comment: "Pengerjaan cepat dan hasilnya memuaskan!"}, {name: "Siti", rating: 4, comment: "Cukup baik, tapi antriannya agak panjang."},{name: "Joko", rating: 5, comment: "Sangat profesional, laptop saya seperti baru lagi."}], products: [{name: "Baterai Laptop Universal", price: 450000}, {name: "Thermal Paste", price: 75000}] },
+            { id: 2, name: "Citra Phone Service", specialty: "Spesialis Smartphone", rating: 5.0, location: "~1.8 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040286/Gemini_Generated_Image_mit49jmit49jmit4_1_gtgguw.png", services: [{name: "Ganti Baterai", price: 250000}, {name: "Perbaikan IC Power", price: 400000}], userReviews: [{name: "Budi", rating: 5, comment: "Sangat direkomendasikan!"}, {name: "Rina", rating: 5, comment: "Pelayanan ramah."}], products: [{name: "Anti Gores Hydrogel", price: 50000}] },
+            { id: 3, name: "Wijaya Cool Teknik", specialty: "Spesialis Servis AC", rating: 4.8, location: "~5.1 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040289/Gemini_Generated_Image_mit49jmit49jmit4_2_zudtth.png", services: [{name: "Cuci AC", price: 75000}], userReviews: [{name: "Ahmad", rating: 5, comment: "AC jadi dingin lagi."}, {name: "Dewi", rating: 4, comment: "Tepat waktu."}], products: [] },
+            { id: 4, name: "Rina Elektronik", specialty: "Semua Jenis Elektronik", rating: 4.9, location: "~3.4 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040298/Gemini_Generated_Image_mit49jmit49jmit4_4_tenkfw.png", services: [{name: "Servis TV Mati Total", price: 300000}], userReviews: [{name: "Eko", rating: 5, comment: "TV saya kembali menyala!"}], products: [] },
+            { id: 5, name: "Dunia Games Console", specialty: "Spesialis Konsol Game", rating: 4.9, location: "~4.0 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040291/Gemini_Generated_Image_mit49jmit49jmit4_3_m36xmk.png", services: [{name: "Servis Stik PS5", price: 80000}], userReviews: [{name: "Putra", rating: 5, comment: "Stik PS5 drift akhirnya benar!"}], products: [{name: "Analog Stik PS5", price: 90000}] },
+            { id: 6, name: "Audio Jaya", specialty: "Spesialis Audio & Speaker", rating: 4.7, location: "~1.2 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040285/Gemini_Generated_Image_mit49jmit49jmit4_5_exuptw.png", services: [{name: "Ganti Spul Speaker", price: 100000}], userReviews: [], products: [] },
+            { id: 7, name: "Central Service Kulkas", specialty: "Spesialis Kulkas & Freezer", rating: 4.8, location: "~5.1 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040285/Gemini_Generated_Image_mit49jmit49jmit4_6_ylubyf.png", services: [{name: "Perbaikan Tidak Dingin", price: 200000}], userReviews: [], products: [] },
+            { id: 8, name: "Andi Printer Center", specialty: "Spesialis Printer & Tinta", rating: 4.9, location: "~3.0 km", image: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040284/Gemini_Generated_Image_mit49jmit49jmit4_7_aojvyr.png", services: [{name: "Infus Printer", price: 150000}], userReviews: [], products: [] },
+        ];
+        shops.forEach(shop => { shop.reviews = shop.userReviews.length; });
+
+        const homepageReviews = [
+            { name: "Andi P.", shop: "Makassar Laptop Pro", comment: "Luar biasa! Laptop saya yang sudah lemot parah sekarang jadi super kencang. Prosesnya transparan dari awal. Sangat direkomendasikan!"},
+            { name: "Siti Aminah", shop: "Wijaya Cool Teknik", comment: "Panggilan servis AC tercepat yang pernah saya alami. Teknisi datang tepat waktu, sopan, dan yang paling penting AC saya dingin lagi. Mantap!"},
+            { name: "Budi Santoso", shop: "Citra Phone Service", comment: "Awalnya ragu HP saya bisa diperbaiki, tapi di sini masalah IC power selesai dalam sehari. Harga juga sesuai estimasi. Terima kasih Repairech!"}
+        ];
+        const ads = [
+            { src: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040997/freepik__create-3-technology-brandrelated-advertising-banne__7203_kuz3it.png", link: "#" },
+            { src: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040997/freepik__create-3-technology-brandrelated-advertising-banne__7204_e8xfsf.png", link: "#" },
+            { src: "https://res.cloudinary.com/dtjqz7wdf/image/upload/v1758040998/freepik__create-technology-brandrelated-advertising-banners__7205_ut6z7v.png", link: "#" },
+        ];
+
+        let state = { homeScrollY: 0, currentPage: 1, itemsPerPage: 4, currentReview: 0 };
+        const dom = {
+            pages: document.querySelectorAll('.page'), shopsContainer: document.getElementById('shops-container'),
+            adBanner: document.getElementById('ad-banner'), adLink: document.getElementById('ad-link'),
+            modal: document.getElementById('modal'), modalContent: document.getElementById('modal-content'),
+            paginationContainer: document.getElementById('pagination-container'),
+            reviewsContainer: document.getElementById('reviews-container'),
+            navLinks: document.querySelectorAll('.nav-link')
+        };
+
+        const renderShops = () => {
+             if (!dom.shopsContainer) return;
+            const start = (state.currentPage - 1) * state.itemsPerPage;
+            const end = start + state.itemsPerPage;
+            const paginatedShops = shops.slice(start, end);
+            dom.shopsContainer.innerHTML = paginatedShops.map((shop, index) => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group">
+                    <div class="overflow-hidden"><img src="${shop.image}" alt="${shop.name}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-brand-dark">${shop.name}</h3>
+                        <p class="text-brand-primary font-semibold">${shop.specialty}</p>
+                        <div class="flex items-center mt-2"><i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-current"></i><span class="ml-1 font-bold text-gray-700">${shop.rating}</span><span class="text-gray-500 ml-2">(${shop.reviews} ulasan)</span></div>
+                        <p class="text-gray-500 mt-2"><i data-lucide="map-pin" class="w-4 h-4 inline-block mr-1"></i> ${shop.location}, Makassar</p>
+                        <button class="nav-link mt-4 w-full text-center bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition-colors" data-page="shop-detail" data-id="${shop.id}">Lihat Jasa & Produk</button>
+                    </div>
+                </div>`).join('');
+            lucide.createIcons();
+        };
+
+        const renderPagination = () => {
+            if (!dom.paginationContainer) return;
+            const totalPages = Math.ceil(shops.length / state.itemsPerPage);
+            dom.paginationContainer.innerHTML = `<button class="pagination-btn bg-white p-2 rounded-lg shadow-md ${state.currentPage === 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-200'}" data-goto="${state.currentPage - 1}" ${state.currentPage === 1 ? 'disabled' : ''}><i data-lucide="arrow-left"></i></button><span class="font-bold">Halaman ${state.currentPage} dari ${totalPages}</span><button class="pagination-btn bg-white p-2 rounded-lg shadow-md ${state.currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-200'}" data-goto="${state.currentPage + 1}" ${state.currentPage === totalPages ? 'disabled' : ''}><i data-lucide="arrow-right"></i></button>`;
+            lucide.createIcons();
+        };
+        
+        const renderReviewSlider = () => {
+            if (!dom.reviewsContainer) return;
+            const review = homepageReviews[state.currentReview];
+            dom.reviewsContainer.innerHTML = `<div class="bg-white p-8 rounded-2xl shadow-xl transition-opacity duration-500"><p class="text-lg italic text-gray-700">"${review.comment}"</p><p class="mt-4 font-bold text-brand-dark">${review.name}</p><p class="text-sm text-brand-muted">Pelanggan di ${review.shop}</p></div><button id="prev-review" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 bg-white p-2 rounded-full shadow-lg"><i data-lucide="arrow-left"></i></button><button id="next-review" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 bg-white p-2 rounded-full shadow-lg"><i data-lucide="arrow-right"></i></button>`;
+            lucide.createIcons();
+        };
+
+        const renderPage = (pageName, dataId = null) => {
+            if (document.getElementById('page-home').classList.contains('active')) state.homeScrollY = window.scrollY;
+            
+            dom.pages.forEach(p => p.classList.remove('active'));
+            dom.navLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector(`.nav-link[data-page="${pageName}"]`)?.classList.add('active');
+
+            const page = document.getElementById(`page-${pageName}`);
+            if (page) {
+                let backButtonHtml = `<div class="container mx-auto px-6 pt-8"><a href="#" class="nav-link inline-flex items-center gap-2 text-brand-primary font-bold hover:underline" data-page="home"><i data-lucide="arrow-left"></i>Kembali ke Beranda</a></div>`;
+                if (pageName === 'shop-detail' && dataId) {
+                    const shop = shops.find(s => s.id === parseInt(dataId));
+                    let servicesHtml = shop.services.map(s => `<div class="flex justify-between items-center bg-brand-light p-4 rounded-lg"><div><h4 class="font-bold">${s.name}</h4><p class="text-brand-muted">Estimasi: Rp ${s.price.toLocaleString('id-ID')}</p></div><button class="open-modal-btn bg-brand-secondary text-white font-bold py-2 px-4 rounded-lg" data-type="booking" data-shop-id="${shop.id}" data-service-name="${s.name}">Pesan</button></div>`).join('');
+                    let productsHtml = shop.products.length > 0 ? shop.products.map(p => `<div class="flex justify-between items-center bg-brand-light p-4 rounded-lg"><div><h4 class="font-bold">${p.name}</h4><p class="text-brand-muted">Harga: Rp ${p.price.toLocaleString('id-ID')}</p></div><button class="open-modal-btn bg-green-500 text-white font-bold py-2 px-4 rounded-lg" data-type="purchase" data-shop-id="${shop.id}" data-product-name="${p.name}">Beli</button></div>`).join('') : '<p class="text-brand-muted">Toko ini belum menjual produk.</p>';
+                    let reviewsHtml = shop.userReviews.length > 0 ? shop.userReviews.map(r => `<div class="border-t border-gray-200 py-4"><div class="flex items-center mb-1">${Array(r.rating).fill(0).map(() => `<i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-current"></i>`).join('')}</div><p class="italic">"${r.comment}"</p><p class="text-right font-semibold text-sm mt-2">- ${r.name}</p></div>`).join('') : '<p class="text-brand-muted">Belum ada ulasan untuk toko ini.</p>';
+                    reviewsHtml += `<div class="mt-8 border-t pt-6"><h4 class="font-bold mb-4">Bagikan Pengalaman Anda</h4><form id="review-form" class="space-y-3"><div class="flex items-center gap-1">${[1,2,3,4,5].map(i => `<i data-lucide="star" class="w-6 h-6 text-gray-300 cursor-pointer star-rating" data-rating="${i}"></i>`).join('')}</div><textarea rows="3" placeholder="Tulis ulasan Anda di sini..." class="w-full border rounded-lg p-3" required></textarea><button type="submit" class="bg-brand-primary text-white font-bold py-2 px-4 rounded-lg">Kirim Ulasan</button></form></div>`;
+
+                    page.innerHTML = `${backButtonHtml}<div class="container mx-auto px-6 py-8"><div class="bg-white rounded-2xl shadow-xl overflow-hidden"><img src="${shop.image}" alt="${shop.name}" class="w-full h-64 object-cover"><div class="p-8"><h1 class="text-4xl font-extrabold">${shop.name}</h1><p class="text-brand-muted text-lg mt-2">${shop.specialty} di ${shop.location}</p><button class="open-modal-btn mt-6 bg-brand-primary text-white font-bold py-3 px-6 rounded-lg" data-type="consultation" data-shop-id="${shop.id}">Mulai Konsultasi Online</button></div><div class="border-t border-gray-200"><div class="flex"><button class="tab-btn-detail w-1/3 p-4 font-bold border-b-4 active" data-tab="services">Jasa</button><button class="tab-btn-detail w-1/3 p-4 font-semibold text-gray-500 border-b-4 border-transparent" data-tab="products">Produk</button><button class="tab-btn-detail w-1/3 p-4 font-semibold text-gray-500 border-b-4 border-transparent" data-tab="reviews">Ulasan (${shop.userReviews.length})</button></div><div id="tab-content-services" class="p-8 space-y-4">${servicesHtml}</div><div id="tab-content-products" class="p-8 space-y-4 hidden">${productsHtml}</div><div id="tab-content-reviews" class="p-8 hidden">${reviewsHtml}</div></div></div></div>`;
+                } else if (pageName === 'partner-signup') {
+                    page.innerHTML = `${backButtonHtml}<div class="container mx-auto px-6 py-8 max-w-2xl"><div class="bg-white p-8 rounded-2xl shadow-xl"><h1 class="text-3xl font-bold text-center">Daftar Menjadi Mitra Repairech</h1><form class="space-y-4 mt-8"><input type="text" placeholder="Nama Toko" class="w-full border rounded-lg p-3" required><input type="text" placeholder="Alamat Lengkap" class="w-full border rounded-lg p-3" required><input type="text" placeholder="Spesialisasi (cth: Laptop, AC)" class="w-full border rounded-lg p-3" required><input type="text" placeholder="Jam Buka (cth: 09:00 - 17:00)" class="w-full border rounded-lg p-3" required><label class="block text-sm font-medium">Unggah Foto Toko / Logo</label><input type="file" class="w-full text-sm"><button type="submit" class="w-full bg-brand-primary text-white font-bold py-3 rounded-lg">Kirim Pendaftaran</button></form></div></div>`;
+                } else if (pageName === 'about') {
+                    page.innerHTML = `${backButtonHtml}<div class="container mx-auto px-6 py-8 max-w-2xl"><div class="bg-white p-8 rounded-2xl shadow-xl text-center"><h1 class="text-3xl font-bold">Tentang Repairech</h1><p class="text-brand-muted mt-4">Repairech adalah platform marketplace yang menghubungkan pengguna dengan toko perbaikan elektronik terverifikasi di Makassar.</p></div></div>`;
+                }
+                
+                page.classList.add('active');
+                if (pageName === 'home') { setTimeout(() => window.scrollTo(0, state.homeScrollY), 0); } 
+                else { window.scrollTo(0, 0); }
+            }
+            lucide.createIcons();
+        };
+
+        const openModal = (type, data) => {
+             const shop = shops.find(s => s.id === parseInt(data.shopId));
+            let title = '';
+            if (type === 'consultation') title = `Konsultasi dengan ${shop.name}`;
+            else if (type === 'booking') title = `Pesan Jasa: ${data.serviceName}`;
+            else if (type === 'purchase') title = `Beli Produk: ${data.productName}`;
+            
+            let contentHtml = `<div id="modal-form-container"><div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold text-brand-dark">${title}</h2><button id="close-modal-btn" class="p-2 rounded-full hover:bg-gray-100"><i data-lucide="x"></i></button></div>`;
+            if (type === 'consultation') contentHtml += `<p class="mb-4">Biaya konsultasi awal <span class="font-bold">Rp 25.000</span>.</p>`;
+            contentHtml += `<form id="modal-form" class="space-y-4"><input type="text" placeholder="Nama Anda" class="w-full border rounded-lg p-3" required><input type="tel" placeholder="Nomor WhatsApp" class="w-full border rounded-lg p-3" required>`;
+            if (type === 'consultation') contentHtml += `<textarea rows="3" placeholder="Jelaskan masalah Anda" class="w-full border rounded-lg p-3" required></textarea>`;
+            if (type === 'booking') contentHtml += `<label class="font-semibold text-sm">Pilih Jadwal</label><input type="date" class="w-full border rounded-lg p-3" required>`;
+            if (type === 'purchase') contentHtml += `<label class="font-semibold text-sm">Jumlah</label><input type="number" value="1" min="1" class="w-full border rounded-lg p-3" required>`;
+            let buttonText = 'Kirim';
+            if (type === 'consultation') buttonText = 'Kirim & Bayar';
+            else if (type === 'booking') buttonText = 'Buat Janji Servis';
+            else if (type === 'purchase') buttonText = 'Lanjut ke Pembayaran';
+            contentHtml += `<button type="submit" class="w-full bg-brand-primary text-white font-bold py-3 rounded-lg">${buttonText}</button></form></div>`;
+            contentHtml += `<div id="modal-success" class="hidden text-center py-8"><i data-lucide="check-circle-2" class="w-20 h-20 text-green-500 mx-auto mb-4"></i><h2 class="text-2xl font-bold">Permintaan Terkirim!</h2><p class="mt-2">Toko akan segera menghubungi Anda.</p></div>`;
+            
+            dom.modalContent.innerHTML = contentHtml;
+            dom.modal.classList.remove('hidden');
+            setTimeout(() => { dom.modalContent.classList.remove('scale-95', 'opacity-0'); }, 10);
+            lucide.createIcons();
+        };
+        const closeModal = () => { dom.modalContent.classList.add('scale-95', 'opacity-0'); setTimeout(() => { dom.modal.classList.add('hidden'); }, 300); };
+        
+        document.body.addEventListener('click', (e) => {
+            const navLink = e.target.closest('.nav-link');
+            if (navLink) { e.preventDefault(); renderPage(navLink.dataset.page, navLink.dataset.id); }
+
+            const openModalBtn = e.target.closest('.open-modal-btn');
+            if(openModalBtn) { openModal(openModalBtn.dataset.type, openModalBtn.dataset); }
+            
+            const paginationBtn = e.target.closest('.pagination-btn');
+            if (paginationBtn) { state.currentPage = parseInt(paginationBtn.dataset.goto); renderShops(); renderPagination(); }
+            
+            const tabBtn = e.target.closest('.tab-btn-detail');
+            if(tabBtn) {
+                document.querySelectorAll('.tab-btn-detail').forEach(b => {
+                    b.classList.remove('active', 'font-bold');
+                    b.classList.add('font-semibold', 'text-gray-500');
+                });
+                tabBtn.classList.add('active', 'font-bold');
+                tabBtn.classList.remove('font-semibold', 'text-gray-500');
+                
+                document.getElementById('tab-content-services').classList.toggle('hidden', tabBtn.dataset.tab !== 'services');
+                document.getElementById('tab-content-products').classList.toggle('hidden', tabBtn.dataset.tab !== 'products');
+                document.getElementById('tab-content-reviews').classList.toggle('hidden', tabBtn.dataset.tab !== 'reviews');
+            }
+            if(e.target.closest('#next-review')) { state.currentReview = (state.currentReview + 1) % homepageReviews.length; renderReviewSlider(); }
+            if(e.target.closest('#prev-review')) { state.currentReview = (state.currentReview - 1 + homepageReviews.length) % homepageReviews.length; renderReviewSlider(); }
+            
+            const star = e.target.closest('.star-rating');
+            if (star) {
+                const rating = star.dataset.rating;
+                document.querySelectorAll('.star-rating').forEach((s, i) => {
+                    s.classList.toggle('text-yellow-400', i < rating);
+                    s.classList.toggle('text-gray-300', i >= rating);
+                    if(i < rating) s.classList.add('fill-current'); else s.classList.remove('fill-current');
+                });
+            }
+        });
+
+        dom.modal.addEventListener('click', (e) => { 
+            if (e.target.id === 'modal' || e.target.closest('#close-modal-btn')) closeModal();
+            const form = e.target.closest('#modal-form');
+            if(form && e.target.type === 'submit') {
+                e.preventDefault();
+                form.parentElement.classList.add('hidden');
+                dom.modalContent.querySelector('#modal-success').classList.remove('hidden');
+            }
+        });
+
+        const init = () => {
+            renderShops(); renderPagination(); renderReviewSlider();
+            const adBanner = document.getElementById('ad-banner');
+            if(adBanner) {
+                const adLink = document.getElementById('ad-link');
+                let currentAdIndex = 0;
+                const cycleAds = () => {
+                     if (!adBanner) return;
+                     currentAdIndex = (currentAdIndex + 1) % ads.length;
+                     adBanner.style.opacity = 0;
+                     setTimeout(() => { adBanner.src = ads[currentAdIndex].src; adLink.href = ads[currentAdIndex].link; adBanner.style.opacity = 1; }, 500);
+                };
+                adBanner.src = ads[0].src; adLink.href = ads[0].link; 
+                setInterval(cycleAds, 5000);
+            }
+            document.getElementById('page-home').classList.add('active');
+            lucide.createIcons();
+        };
+        init();
+    });
+    </script>
+</body>
+</html>
+
